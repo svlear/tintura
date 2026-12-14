@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tintura: Color Mixing – Download</title>
+<meta name="description" content="Mix 5 paints to match the target color. A calm color mixing game for iPhone and Android.">
+<meta property="og:title" content="tintura: Color Mixing">
+<meta property="og:description" content="Mix 5 paints to match the target color. Free on iPhone and Android.">
+<meta property="og:image" content="https://svlear.github.io/tintura/icon.png">
+<link rel="icon" href="icon.png">
+<script>
+  // one link for everyone: phones go straight to their store, everyone else sees both buttons
+  (function () {
+    var ios = "https://apps.apple.com/app/id6846628400";
+    var play = "https://play.google.com/store/apps/details?id=com.voogamestudio.tintura";
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/i.test(ua);
+    if (location.hash === "#stay") return;
+    if (isIOS) location.replace(ios);
+    else if (isAndroid) location.replace(play);
+  })();
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #efe7dc; color: #1f1a17;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 32px 20px;
+  }
+  .card {
+    width: 100%; max-width: 400px; background: #faf8f4; border-radius: 28px;
+    padding: 40px 28px 32px; text-align: center;
+    box-shadow: 0 10px 40px rgba(60, 40, 20, .12);
+  }
+  img.icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; margin: 20px 0 6px; letter-spacing: -.5px; }
+  p { color: #6f665e; font-size: 16px; line-height: 1.45; margin-bottom: 28px; }
+  .dots { display: flex; gap: 8px; justify-content: center; margin: 0 0 26px; }
+  .dots span { width: 18px; height: 18px; border-radius: 50%; }
+  a.btn {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: #1f1a17; color: #fff; text-decoration: none; border-radius: 16px;
+    padding: 15px 18px; margin-bottom: 12px; font-size: 17px; font-weight: 600;
+  }
+  a.btn small { display: block; font-size: 11px; font-weight: 400; opacity: .75; text-align: left; }
+  a.btn svg { width: 26px; height: 26px; fill: #fff; flex: none; }
+  .foot { margin-top: 18px; font-size: 12px; color: #a1978d; }
+  .foot a { color: inherit; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="icon.png" alt="tintura app icon">
+    <h1>tintura</h1>
+    <p>Mix 5 paints to match the target color.<br>A calm color mixing game.</p>
+    <div class="dots" aria-hidden="true">
+      <span style="background:#e8432f"></span><span style="background:#f5d90a"></span>
+      <span style="background:#1f5fd1"></span><span style="background:#fff;border:1px solid #ddd"></span>
+      <span style="background:#222"></span>
+    </div>
+    <a class="btn" href="https://apps.apple.com/app/id6846628400">
+      <svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.68zM14.1 5.85c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.51 2.69-1.28z"/></svg>
+      <span><small>Download on the</small>App Store</span>
+    </a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.voogamestudio.tintura">
+      <svg viewBox="0 0 24 24"><path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7l-.1.1zm13.3 13.9-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1zm-.1 0L13.4 12 3.6 21.8c.4.4.9.4 1.6.1l11.6-6.2m0-7.4L5.2 2c-.7-.3-1.2-.3-1.6.1L13.4 12l3.4-3.7z"/></svg>
+      <span><small>Get it on</small>Google Play</span>
+    </a>
+    <div class="foot">Free · Voo Game Studio · <a href="https://svlear.github.io/tintura-privacy/">Privacy</a></div>
+  </main>
+</body>
+</html>
