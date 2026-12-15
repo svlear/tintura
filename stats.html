@@ -63,7 +63,8 @@
 <script>
   var $ = function (id) { return document.getElementById(id); };
   var KEYS = ["people", "ios", "android", "desktop", "button-ios", "button-android"];
-  var past = {};   // finished days do not change, so they are read once
+  var past = {};   // finished days do not change, so they are read once and kept (the counter allows 30 reads per 10 s)
+  try { past = JSON.parse(localStorage.getItem("past")) || {}; } catch (e) {}
   function dayAt(back) { return new Date(Date.now() + 3 * 3600e3 - back * 86400e3); }
   function keyOf(d) { return d.toISOString().slice(0, 10).replace(/-/g, ""); }
   async function get(key) {
@@ -76,7 +77,7 @@
     var k = keyOf(dayAt(back));
     if (back > 0 && past[k]) return past[k];
     var v = await Promise.all([get("ios-" + k), get("android-" + k)]);
-    if (back > 0) past[k] = v;
+    if (back > 0) { past[k] = v; try { localStorage.setItem("past", JSON.stringify(past)); } catch (e) {} }
     return v;
   }
   async function refresh() {
@@ -94,7 +95,7 @@
       }).join("");
       $("state").textContent = "Canlı · son güncelleme " + new Date().toLocaleTimeString("tr");
     } catch (e) {
-      $("state").textContent = "Sayaç şu an yanıt vermiyor, 15 saniye sonra yeniden denenecek.";
+      $("state").textContent = "Sayaç şu an yanıt vermiyor, birazdan kendiliğinden yeniden denenecek.";
     }
   }
   refresh();
